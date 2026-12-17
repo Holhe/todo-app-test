@@ -86,11 +86,33 @@ test.describe("ToDo app tests", () => {
   });
 
   test('TL-19-5 Create one Todo item -> activate it', async ({ page }) => {
-    // add test
+    const todoInput = page.getByTestId('text-input');
+    const main = page.getByTestId('main');
+    const todoItem = main.getByTestId('todo-item');
+    const itemCountSpan = page.locator('.todo-count');
+    const activateButton = todoItem.getByTestId('todo-item-toggle');
+
+    await todoInput.fill('test todo item');
+    await todoInput.press('Enter');
+    expect(await itemCountSpan.innerText()).toContain('1');
+    await activateButton.click();
+    await expect(activateButton).toBeChecked();
+    await expect(todoItem).toHaveClass(/completed/);
+    expect(await itemCountSpan.innerText()).toContain('0');
   });
 
   test('TL-19-6 Create one Todo item -> delete it', async ({ page }) => {
-    // add test
+    const todoInput = page.getByTestId('text-input');
+    const main = page.getByTestId('main');
+    const todoItem = main.getByTestId('todo-item');
+    const deleteButton = todoItem.getByTestId('todo-item-button');
+
+    await todoInput.fill('test todo item');
+    await todoInput.press('Enter');
+    await expect(todoItem).toBeVisible();
+    await todoItem.hover();
+    await deleteButton.click();
+    await expect(todoItem).not.toBeVisible();
   });
 });
 
